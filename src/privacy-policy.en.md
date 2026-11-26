@@ -1,11 +1,11 @@
 # Privacy Policy
 
-**SortIt** · Effective date: November 2, 2026
+**SortIt** · Effective date: November 26, 2026
 Developer: Migisweetlab · Contact: migisweetlab@gmail.com
 
 ## In short
 
-SortIt has no accounts and never asks for your name, email or other contact details. Your game progress is stored on your device. To understand how the game is played and to fix crashes, the game sends anonymous usage statistics and crash reports to Google Firebase. You can turn this off at any time in **Settings → Analytics**. Some content can be unlocked with optional in-app purchases made through Google Play or the App Store; we never see your payment details.
+SortIt has no accounts of its own and never asks for your name, email or other contact details. Your game progress is stored on your device. On Android you can optionally sign in to Google Play Games for achievements and cloud save; Google then stores that data under its own policy (see "Google Play Games" below). Play Games is not used on iOS. To understand how the game is played and to fix crashes, the game sends anonymous usage statistics and crash reports to Google Firebase. You can turn this off at any time in **Settings → Analytics**. Some content can be unlocked with optional in-app purchases made through Google Play or the App Store; we never see your payment details.
 
 ## Data stored on your device
 
@@ -76,6 +76,12 @@ Purchases are processed by Google Play or the Apple App Store under their own te
 The store tells the game which items you own. The game keeps this on your device and checks it with the store, so purchases are linked to your Google or Apple account and come back if you reinstall the game. Refunds are handled by the store.
 
 Purchase events are also recorded in Firebase Analytics, as described above.
+
+## Google Play Games (Android only)
+
+On Android, the game can sign you in to Google Play Games Services. The game then receives your Play Games player ID. It uses this ID only for achievements and for the cloud save of your progress. Signing in does not give us your name, email or other contact details.
+
+This data is stored and processed by Google under its own policy, not by us: https://policies.google.com/privacy. You can sign out of Play Games at any time in the Play Games settings on your device. Play Games is not used on iOS.
 
 ## No ads or tracking
 
