@@ -126,7 +126,7 @@ def level_counts():
             "zen": n("zen/*.json"), "challenge": n("challenge/*.json")}
 
 # Ссылки на сторы: пока пусто — кнопка показывается как «Скоро».
-APP_STORE_URL = ""   # например https://apps.apple.com/app/id0000000000
+APP_STORE_URL = "https://apps.apple.com/app/id6831092494"   # SortIt (See It, Sort It), в App Store с 12.2026
 GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.migisweetlab.sortit"
 # Provider token из App Store Connect (Analytics → Campaigns). Если задан, к ссылке
 # в App Store добавляются pt/ct — установки видны по кампаниям (ct = ?src= из ссылки).
