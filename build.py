@@ -201,8 +201,8 @@ LD_SHOTS = {"shot-nexus4": "store/phone/clean/01_nexus4.png", "shot-wine": "stor
             "shot-sunset": "store/phone/clean/04_sunset.png", "shot-night": "store/phone/clean/03_nightLights.png",
             "shot-aurora": "store/phone/clean/05_aurora.png"}
 LD_ICON = "store/icon_512.png"
-# Google Play: пока приложение только во внутреннем тестировании — кнопка «Скоро». Вписать после публикации.
-LD_GOOGLE_PLAY_URL = ""  # https://play.google.com/store/apps/details?id=org.sweetlemonade.dots
+# Google Play: приложение опубликовано (пустая строка — кнопка «Скоро»).
+LD_GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=org.sweetlemonade.dots"
 
 
 def lemodots_files():
