@@ -1,8 +1,8 @@
 # Lemo Dots — Privacy Policy
 
-Effective date: 17 November 2026
+Effective date: 17 December 2026
 
-This policy covers the Lemo Dots live wallpaper for Android phones and tablets and the Lemo Dots watch face for Wear OS (together, "the app"), published on Google Play by Migisweetlab.
+This policy covers the Lemo Dots live wallpaper for Android phones and tablets ("the app"), published on Google Play by Migisweetlab.
 
 ## The short version
 
@@ -12,10 +12,6 @@ The app does not collect, store on any server, share or sell any personal data. 
 
 - **Your settings and saved themes** (colors, dot size, shape, animation options) are stored only on your device. If Android backup is turned on for your Google account, the system may include them in your device backup; that backup is handled by Google under your account settings, and we have no access to it.
 - **Motion sensors.** If you turn on tilt lighting or tilt parallax, the wallpaper reads the gyroscope while it is visible to move the light and the grid. These readings are used instantly for drawing and are never saved or sent anywhere.
-
-## The Wear OS watch face
-
-The watch face shows the time, date, weather, battery level, step count and heart rate. All of these values are supplied by Wear OS on your watch and are only drawn on the screen. The watch face contains no code of its own, does not store these values and cannot send them anywhere. Wear OS may ask you for permission before showing your heart rate; you can refuse or change this at any time in the watch settings.
 
 ## Contacting us
 

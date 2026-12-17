@@ -194,13 +194,12 @@ def localsafe_policy_md(lang: str) -> str:
 
 
 # --- Lemo Dots (репозиторий LemoDot) ---
-# Картинки визитки берутся из store/ приложения (рендер шейдера обоев и циферблата, store/tools/):
-# LD_SHOTS → assets/lemodots/shot-*.webp, циферблат → wear.webp. Нет репозитория — остаются те, что в сайте.
+# Картинки визитки берутся из store/ приложения (рендер шейдера обоев, store/tools/):
+# LD_SHOTS → assets/lemodots/shot-*.webp. Циферблат Wear OS убран в 2.0.4. Нет репозитория — остаются те, что в сайте.
 LD = Path(os.environ.get("LEMODOT_REPO") or ROOT.parent / "LemoDot").expanduser()
 LD_SHOTS = {"shot-nexus4": "store/phone/clean/01_nexus4.png", "shot-wine": "store/phone/clean/02_wine.png",
             "shot-sunset": "store/phone/clean/04_sunset.png", "shot-night": "store/phone/clean/03_nightLights.png",
             "shot-aurora": "store/phone/clean/05_aurora.png"}
-LD_WEAR = "store/wear/01_watchface.png"
 LD_ICON = "store/icon_512.png"
 # Google Play: пока приложение только во внутреннем тестировании — кнопка «Скоро». Вписать после публикации.
 LD_GOOGLE_PLAY_URL = ""  # https://play.google.com/store/apps/details?id=org.sweetlemonade.dots
@@ -217,9 +216,6 @@ def lemodots_files():
         buf = io.BytesIO()
         Image.open(LD / src).convert("RGB").resize((540, 960), Image.LANCZOS).save(buf, "WEBP", quality=88, method=6)
         out[f"assets/lemodots/{name}.webp"] = buf.getvalue()
-    buf = io.BytesIO()
-    Image.open(LD / LD_WEAR).convert("RGB").resize((600, 600), Image.LANCZOS).save(buf, "WEBP", quality=90, method=6)
-    out["assets/lemodots/wear.webp"] = buf.getvalue()
     icon = Image.open(LD / LD_ICON).convert("RGB")
     for size in (32, 180, 192, 512):
         buf = io.BytesIO()
@@ -1008,12 +1004,12 @@ def localsafe_pages():
 LD_TEXT = {
     "en": dict(
         title="Lemo Dots — live wallpaper of glowing dots",
-        desc="Live wallpaper with the shimmering dot pattern of the Nexus 4 back, and a matching Wear OS watch face. Free, no ads.",
+        desc="Live wallpaper with the shimmering dot pattern of the Nexus 4 back. Free, no ads.",
         h1='The Nexus 4 glass, <span class="ld-pink">alive on your screen.</span>',
         lead="A grid of dots that glow as light slowly drifts across them. Tilt the phone and the light follows; "
              "swipe between home screens and the grid moves with you.",
         soon="In testing now — public release soon.", get_small="Get it on", soon_small="Soon on",
-        meta="Android 5.0+ · Wear OS 5+ · free, no ads",
+        meta="Android 5.0+ · free, no ads",
         hero_alt=["Wine theme", "Nexus 4 theme", "Sunset Strip theme"],
         make_kicker="Make it yours", make_h="Fifteen themes to start. Every dot to tune.",
         make_p="Start from the classic Nexus 4 glass or any of the built-in themes, then change everything: "
@@ -1023,22 +1019,18 @@ LD_TEXT = {
                ("Motion", "Light drift, tilt lighting and tilt parallax, each with its own speed."),
                ("Themes", "Save your own themes and switch between them in one tap.")],
         make_alt=["Night lights theme", "Aurora theme"],
-        wear_kicker="Wear OS", wear_h="The same dots on your wrist.",
-        wear_p="A watch face with the Nexus 4 dots slowly shimmering behind the time, plus weather, date, "
-               "battery, steps and heart rate. In always-on mode it switches to a dim, battery-friendly version.",
-        wear_alt="Lemo Dots watch face",
         quiet_kicker="Quiet by design", quiet_h="No ads. No tracking. Not even internet access.",
         quiet_p='The phone app has no internet permission, no accounts and no analytics; rendering runs on the GPU '
                 'and pauses as soon as the wallpaper is hidden. <a href="{privacy}">Privacy policy</a>.',
     ),
     "ru": dict(
         title="Lemo Dots — живые обои из светящихся точек",
-        desc="Живые обои с мерцающими точками в стиле задней панели Nexus 4 и такой же циферблат для Wear OS. Бесплатно, без рекламы.",
+        desc="Живые обои с мерцающими точками в стиле задней панели Nexus 4. Бесплатно, без рекламы.",
         h1='Узор Nexus 4 — <span class="ld-pink">живой, на вашем экране.</span>',
         lead="Сетка точек, которые вспыхивают там, где медленно проходит свет. Наклоните телефон — свет повернётся "
              "вслед; листайте рабочие столы — сетка сдвинется за ними.",
         soon="Сейчас идёт тестирование, публичный выпуск — скоро.", get_small="Доступно в", soon_small="Скоро в",
-        meta="Android 5.0+ · Wear OS 5+ · бесплатно, без рекламы",
+        meta="Android 5.0+ · бесплатно, без рекламы",
         hero_alt=["Тема «Вино»", "Тема Nexus 4", "Тема Sunset Strip"],
         make_kicker="Под себя", make_h="Пятнадцать тем для старта. Каждую точку — настроить.",
         make_p="Начните с классического стекла Nexus 4 или любой готовой темы и меняйте всё: цвета, форму, размер, "
@@ -1048,10 +1040,6 @@ LD_TEXT = {
                ("Движение", "Блуждающий свет, свет и параллакс от наклона — у каждого своя скорость."),
                ("Темы", "Сохраняйте свои темы и переключайтесь одним касанием.")],
         make_alt=["Тема «Ночные огни»", "Тема Aurora"],
-        wear_kicker="Wear OS", wear_h="Те же точки — на запястье.",
-        wear_p="Циферблат, где точки Nexus 4 медленно мерцают за временем, а рядом погода, дата, заряд, шаги и пульс. "
-               "В режиме «Всегда включён» — приглушённая версия, бережная к батарее.",
-        wear_alt="Циферблат Lemo Dots",
         quiet_kicker="Тихо и честно", quiet_h="Без рекламы. Без слежки. Даже без интернета.",
         quiet_p='У приложения для телефона нет разрешения на интернет, аккаунтов и аналитики; отрисовка идёт на '
                 'видеокарте и останавливается, как только обои скрыты. <a href="{privacy}">Политика конфиденциальности</a>.',
@@ -1104,14 +1092,6 @@ def ld_landing(lang):
   </div>
 </section>
 
-<section class="ls-section ls-split">
-  <div class="ld-watch"><img src="{a}wear.webp" alt="{t["wear_alt"]}" width="600" height="600" loading="lazy"></div>
-  <div>
-    <p class="kicker">{t["wear_kicker"]}</p>
-    <h2>{t["wear_h"]}</h2>
-    <p class="ls-p">{t["wear_p"]}</p>
-  </div>
-</section>
 </div>
 </div>
 
