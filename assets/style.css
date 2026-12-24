@@ -291,3 +291,26 @@ body.ld a { color: #ff7a9c; }
   .ld .ls-duo { gap: 12px; }
   .ld .ls-duo .ls-phone { width: calc(50% - 6px); }
 }
+
+/* ---------- TwistShelf: тема Local Safe, цвета игры — тёмно-синий и янтарный ---------- */
+body.ts { --bg: #163650; --bg-stripe: #163650; --card: #0f2a40; --ink: #fff6e6; --ink-soft: #c3d2de; --line: #27506f; --brand: #ffb23e; --brand-dark: #ffb23e; }
+body.ts a { color: #ffb23e; }
+.ts .ts-amber { color: #ffb23e; }
+.ts h1, .ts h2, .ts .brand { font-family: "Fredoka", "Manrope", system-ui, sans-serif; font-weight: 700; }
+/* в Fredoka нет кириллицы */
+.ts:lang(ru) h1, .ts:lang(ru) h2 { font-family: "Manrope", system-ui, sans-serif; font-weight: 800; }
+.ts .ls-fan { align-items: flex-start; }
+.ts .ls-hero h1, .ts .ls-section h2 { letter-spacing: -.5px; }
+.ts .btn { background: #ffb23e; }
+.ts .btn.soon { background: #27506f; color: #fff6e6 !important; }
+.ts .ls-hero-icon { box-shadow: 0 0 0 1px #27506f, 0 24px 60px rgba(255, 178, 62, .22); }
+.ts .ls-hero .soon-note, .ts .ls-hero .meta, .ts footer, .ts footer a { color: #a9bccb; }
+.ts .ls-phone { border-color: #0b2032; background: #0b2032; }
+.ts .ls-fan .ls-phone.main { border-color: #ffb23e; }
+.ts .ls-band { background: #12304a; }
+.ts .ls-band.deep { background: #0e2233; }
+.ts .ls-tile { background: #1b4060; border-color: #2b5878; }
+@media (max-width: 820px) {
+  .ts .ls-duo { gap: 12px; }
+  .ts .ls-duo .ls-phone { width: calc(50% - 6px); }
+}

@@ -310,6 +310,12 @@ LEMODOTS = dict(name="Lemo Dots", home="lemodots/", icon="assets/lemodots/icon",
                 privacy="lemodots/privacy/")
 LEMODOTS_RU = dict(LEMODOTS, home="lemodots/ru/", nav=[("lemodots/privacy/ru/", "Политика"), ("lemodots/", "EN")],
                    privacy="lemodots/privacy/ru/")
+# TwistShelf (разработчик в Google Play — Sweet Lemonade): лендинг, поддержка, политика; раздела на главной нет.
+TWISTSHELF = dict(name="TwistShelf", home="twistshelf/", icon="assets/twistshelf/icon", theme="#163650", body="ls ts",
+                  font=MANROPE + "&family=Fredoka:wght@600;700", email="sweetlemonade.play@gmail.com",
+                  nav=[("twistshelf/support/", "Support"), ("twistshelf/privacy/", "Privacy")],
+                  privacy="twistshelf/privacy/")
+TWISTSHELF_RU = dict(TWISTSHELF, privacy="twistshelf/privacy/ru/")
 STUDIO = dict(name="Migisweetlab", home="", icon="assets/icon", theme="#0B0D12", body="studio",
               font=MANROPE, nav=[("sortit/", "SortIt"), ("localsafe/", LS_NAME)], privacy="")
 
@@ -324,6 +330,7 @@ def page(title, desc, body, path, lang="en", head="", product=SORTIT):
     privacy = (f'<a href="{up}{p["privacy"]}">{"Политика конфиденциальности" if lang == "ru" else "Privacy Policy"}</a> · '
                if p["privacy"] else "")
     apps = "" if p is STUDIO else f' · <a href="{up or "./"}">{"Все приложения" if lang == "ru" else "All apps"}</a>'
+    email = p.get("email", EMAIL)
     body_cls = f' class="{p["body"]}"' if p["body"] else ""
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -356,7 +363,7 @@ def page(title, desc, body, path, lang="en", head="", product=SORTIT):
 {body}
 <footer>
   <span>© 2026 <a href="{up or './'}">Migisweetlab</a>{apps}</span>
-  <span>{privacy}<a href="mailto:{EMAIL}">{EMAIL}</a></span>
+  <span>{privacy}<a href="mailto:{email}">{email}</a></span>
 </footer>
 </div>
 </body>
@@ -1121,11 +1128,124 @@ def lemodots_pages():
                          product=LEMODOTS if lang == "en" else LEMODOTS_RU))
 
 
+# ---------------------------------------------------------------- TwistShelf
+
+# Google Play: пока игра не вышла — пусто, кнопка «Soon on». Вписать ссылку после публикации:
+# https://play.google.com/store/apps/details?id=com.migisweetlab.sort3d
+TS_GOOGLE_PLAY_URL = ""
+TS_NAME = "TwistShelf: Goods Sort 3D"
+
+
+def ts_landing():
+    """/twistshelf/ — лендинг игры. Картинки assets/twistshelf/ — кадры скриншот-тестов SortIt/twistApp, обновляются вручную."""
+    path, a = "twistshelf/index.html", "../assets/twistshelf/"
+    if TS_GOOGLE_PLAY_URL:
+        play, note = store_btn(TS_GOOGLE_PLAY_URL, PLAY_SVG, "Get it on", "Google Play"), ""
+    else:
+        play = store_btn("", PLAY_SVG, "Soon on", "Google Play")
+        note = '<p class="soon-note">We are finishing the game. It will be out on Google Play soon.</p>'
+    phone = lambda n, cls, alt, lazy="": (f'<div class="ls-phone {cls}"><img src="{a}shot-{n}.webp" alt="{alt}" '
+                                          f'width="585" height="1266"{lazy}></div>')
+    fan = "\n".join([phone("sea", "side l", "A level by the sea with a locked shelf"),
+                     phone("home", "main", "TwistShelf home screen with a cube of shelves"),
+                     phone("sweets", "side r", "A level in the sweet shop")])
+    tiles = "\n".join(f'<div class="ls-tile"><b>{h}</b><span>{p}</span></div>' for h, p in [
+        ("Shelves that turn", "Cubes, two-sided cabinets and spinning tops. Swipe to see what is hiding on the other side."),
+        ("Drag, match, clear", "Put three of a kind on one shelf and they are gone, with new goods waiting behind."),
+        ("New places", "The sweet shop, the garden, the seaside. The goods change along with the scenery."),
+        ("A little help", "Undo, Shuffle, Magnet and extra time for the levels that fight back.")])
+    lazy = ' loading="lazy"'
+    body = f"""
+<section class="ls-hero">
+  <img class="ls-hero-icon" src="{a}icon-512.png" alt="TwistShelf app icon" width="112" height="112">
+  <h1>Turn the shelf. <span class="ts-amber">Find the third.</span></h1>
+  <p class="lead">A goods-sorting puzzle in 3D. Spin the cabinet, drag the goods and put three of a kind together before the time runs out.</p>
+  <div class="stores">{play}</div>
+  {note}
+  <p class="meta">Android · free, with ads</p>
+  <div class="ls-fan">
+{fan}
+  </div>
+</section>
+</div>
+
+<div class="ls-band">
+<div class="wrap">
+<section class="ls-section ls-split">
+  <div>
+    <h2>The one you need is round the back.</h2>
+    <p class="ls-p">Every cabinet has more than one side. Look around, plan a move, and clear the shelves.</p>
+    <div class="ls-tiles">
+{tiles}
+    </div>
+  </div>
+  <div class="ls-duo">
+    {phone("spinner", "", "A level with a spinning top on the cabinet", lazy)}
+    {phone("garden", "", "A level in the garden", lazy)}
+  </div>
+</section>
+</div>
+</div>
+
+<div class="ls-band deep">
+<div class="wrap">
+<section class="ls-section">
+  <h2>Ads never interrupt a level.</h2>
+  <p class="ls-p">The game is free because it shows ads. A full-screen ad can appear only after you win a level. Reward videos play only when you choose one. See the <a href="privacy/">Privacy Policy</a>.</p>
+</section>
+"""
+    write(path, page(f"{TS_NAME} — sorting puzzle on turning shelves",
+                     "Turn the shelf, drag the goods, match three. A free 3D goods-sorting puzzle for Android by Sweet Lemonade.",
+                     body, path, product=TWISTSHELF))
+
+
+def ts_support():
+    path, email = "twistshelf/support/index.html", TWISTSHELF["email"]
+    body = f"""
+<article class="doc">
+  <h1>Support</h1>
+  <p>A question, a bug, or a level you can't beat? Write to us.</p>
+  <p style="font-size:clamp(16px, 4.6vw, 20px);font-weight:800"><a href="mailto:{email}?subject=TwistShelf%20support">{email}</a></p>
+  <p>Please include your phone model, Android version, game version (Settings, at the bottom) and the level number.</p>
+  <h2>FAQ</h2>
+  <p><b>How do I keep my progress on a new phone?</b><br>Open <b>Settings</b> and sign in to Google Play Games on both phones with the same account. Your progress is saved to the cloud and comes back on the new phone. Android backup, if it is on, also keeps a copy.</p>
+  <p><b>When does the game show ads?</b><br>A full-screen ad can appear after you win a level. Reward videos play only when you tap them. There are no ads during a level.</p>
+  <p><b>How do I change my answer about ads and statistics?</b><br>Open <b>Settings → Privacy choices</b>. This row is shown in countries where the game has to ask for consent.</p>
+  <p><b>I watched a video but got no reward.</b><br>Write to us with the level number, the time and what the reward was for.</p>
+  <h2 id="delete">Delete my data</h2>
+  <p>Uninstall the game or clear its data in Android settings to remove everything stored on your phone. Delete the cloud save in the Google Play Games settings. To ask us to delete statistics, write to <a href="mailto:{email}?subject=TwistShelf%20data%20deletion">{email}</a>. See the <a href="../privacy/">Privacy Policy</a> for details.</p>
+</article>
+"""
+    write(path, page("TwistShelf — Support", "Help with TwistShelf: Goods Sort 3D.", body, path, product=TWISTSHELF))
+
+
+def ts_policy(lang):
+    """/twistshelf/privacy/ (+ ru/) — политика из src/twistshelf-privacy.*.md (правят здесь). Адрес открывает игра."""
+    path = "twistshelf/privacy/index.html" if lang == "en" else "twistshelf/privacy/ru/index.html"
+    email = TWISTSHELF["email"]
+    md = (ROOT / "src" / f"twistshelf-privacy.{lang}.md").read_text(encoding="utf-8")
+    html = (markdown.markdown(md, extensions=["extra", "sane_lists", "nl2br"]) if markdown else md_to_html(md))
+    html = html.replace(email, f'<a href="mailto:{email}">{email}</a>')
+    other = ('<a class="lang" href="ru/">RU</a>' if lang == "en" else '<a class="lang" href="../">EN</a>')
+    title = "TwistShelf — " + md.splitlines()[0].lstrip("# ").strip()
+    desc = "TwistShelf privacy policy" if lang == "en" else "Политика приватности TwistShelf"
+    write(path, page(title, desc, f'<article class="doc">{other}{html}</article>', path, lang=lang,
+                     product=TWISTSHELF if lang == "en" else TWISTSHELF_RU))
+
+
+def twistshelf_pages():
+    ts_landing()
+    ts_support()
+    for lang in ("en", "ru"):
+        ts_policy(lang)
+
+
 def build_pages():
     studio_home()
     landing()
     localsafe_pages()
     lemodots_pages()
+    twistshelf_pages()
     policy("privacy-policy.en.md", "sortit/privacy/index.html", "en", "SortIt — Privacy Policy")
     # Русская версия пока не публикуется: старый адрес ведёт на английскую
     write("sortit/privacy/ru/index.html", f"""<!doctype html><meta charset="utf-8"><title>SortIt — Privacy Policy</title>
