@@ -320,7 +320,7 @@ STUDIO = dict(name="Migisweetlab", home="", icon="assets/icon", theme="#0B0D12",
               font=MANROPE, nav=[("sortit/", "SortIt"), ("localsafe/", LS_NAME)], privacy="")
 
 
-def page(title, desc, body, path, lang="en", head="", product=SORTIT):
+def page(title, desc, body, path, lang="en", head="", product=SORTIT, image=""):
     depth = path.count("/")
     up = "../" * depth
     canon = SITE + "/" + path.replace("index.html", "")
@@ -344,7 +344,7 @@ def page(title, desc, body, path, lang="en", head="", product=SORTIT):
 <link rel="apple-touch-icon" href="{up}{p["icon"]}-180.png">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{SITE}/{p["icon"]}-512.png">
+<meta property="og:image" content="{SITE}/{image or p["icon"] + "-512.png"}">
 <meta property="og:url" content="{canon}">
 <meta name="theme-color" content="{p["theme"]}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1199,6 +1199,39 @@ def ts_landing():
                      body, path, product=TWISTSHELF))
 
 
+def ts_short_link():
+    """/ts — короткая ссылка для шеринга из TwistShelf, адрес зашит в игру, не менять.
+
+    Android после релиза сразу открывает Google Play с меткой источника; остальные (iPhone, компьютер), а до релиза
+    все — страницу игры. ?src=tiktok меняет источник для других мест. Картинку и текст ниже видят мессенджеры."""
+    path, img = "ts/index.html", "assets/twistshelf/link-preview.jpg"
+    head = f"""<meta name="robots" content="noindex">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function () {{
+  var PLAY = {TS_GOOGLE_PLAY_URL!r}, src = "";
+  try {{ src = (new URLSearchParams(location.search).get("src") || "").replace(/[^\\w-]/g, "").slice(0, 40); }} catch (e) {{}}
+  var ref = src ? "utm_source=" + src + "&utm_medium=link" : "utm_source=player&utm_medium=share&utm_campaign=cabinet";
+  var url = "../twistshelf/";
+  if (PLAY && /Android/i.test(navigator.userAgent || "")) url = PLAY + "&referrer=" + encodeURIComponent(ref);
+  location.replace(url);
+}})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=../twistshelf/"></noscript>
+"""
+    body = """
+<section class="ls-hero">
+  <img class="ls-hero-icon" src="../assets/twistshelf/icon-512.png" alt="TwistShelf app icon" width="112" height="112">
+  <h1>TwistShelf</h1>
+  <div class="stores">%s</div>
+  <p class="meta"><a href="../twistshelf/">About the game</a></p>
+</section>
+""" % (store_btn(TS_GOOGLE_PLAY_URL, PLAY_SVG, "Get it on", "Google Play") if TS_GOOGLE_PLAY_URL
+       else store_btn("", PLAY_SVG, "Soon on", "Google Play"))
+    write(path, page(TS_NAME, "Turn the shelf, drag the goods, match three. Fix up your own little shop.",
+                     body, path, head=head, product=TWISTSHELF, image=img))
+
+
 def ts_support():
     path, email = "twistshelf/support/index.html", TWISTSHELF["email"]
     body = f"""
@@ -1235,6 +1268,7 @@ def ts_policy(lang):
 
 def twistshelf_pages():
     ts_landing()
+    ts_short_link()
     ts_support()
     for lang in ("en", "ru"):
         ts_policy(lang)

@@ -11,6 +11,7 @@
 | Lemo Dots Privacy Policy (en / ru) | https://migisweetlab.com/lemodots/privacy/ · https://migisweetlab.com/lemodots/privacy/ru/ |
 | TwistShelf (лендинг, поддержка) | https://migisweetlab.com/twistshelf/ · https://migisweetlab.com/twistshelf/support/ |
 | TwistShelf Privacy Policy (en / ru) | https://migisweetlab.com/twistshelf/privacy/ · https://migisweetlab.com/twistshelf/privacy/ru/ |
+| TwistShelf, короткая ссылка для шеринга (Android → Google Play, остальные → лендинг) | https://migisweetlab.com/ts |
 | Продавцы рекламы AdMob | https://migisweetlab.com/app-ads.txt |
 
 ## Как править
